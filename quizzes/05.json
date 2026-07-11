@@ -1,0 +1,68 @@
+[
+  {
+    "title": "utun на macOS",
+    "question": "Що таке utun у контексті WireGuard на macOS?",
+    "options": [
+      "Віртуальний тунельний мережевий інтерфейс, через який йде VPN-трафік",
+      "Обов’язкова назва файлу конфігурації в /etc",
+      "Тип сертифіката для handshake"
+    ],
+    "correct": 0,
+    "feedback": "utun0/utun1/… — tunnel interface в ядрі macOS. Номер може змінюватися; це не ім’я .conf і не сертифікат."
+  },
+  {
+    "title": "App проти wg-quick",
+    "question": "Чим wg-quick корисний у навчальній лабораторії порівняно з лише тумблером у WireGuard App?",
+    "options": [
+      "wg-quick єдиний спосіб, який підтримує UDP",
+      "CLI явніше показує up/down, маршрути й зручний для покрокової діагностики",
+      "App ніколи не використовує той самий .conf протокол"
+    ],
+    "correct": 1,
+    "feedback": "Протокол той самий. wg-quick зручний для контролю кроків і діагностики; App зручний щодня. Обидва — WireGuard."
+  },
+  {
+    "title": "Handshake vs up",
+    "question": "Тунель піднято (utun є), але latest handshake відсутній, received = 0. Що це означає?",
+    "options": [
+      "Локальний інтерфейс up, але peer ще не відповів — шлях/ключі/endpoint/firewall треба перевірити",
+      "VPN гарантовано працює, бо utun існує",
+      "AllowedIPs автоматично став 0.0.0.0/0"
+    ],
+    "correct": 0,
+    "feedback": "Інтерфейс up ≠ робочий peer. Без handshake і incoming transfer віддаленої сторони немає підтвердженого тунелю."
+  },
+  {
+    "title": "Читання wg show",
+    "question": "У sudo wg show видно latest handshake: 5 seconds ago і ненульовий received. Який висновок найкоректніший?",
+    "options": [
+      "Крипто-шлях до peer живий; UDP і ключі в цілому збігаються",
+      "Обов’язково відкритий увесь LAN за MikroTik",
+      "DNS на macOS тепер завжди резолвить лише через VPN"
+    ],
+    "correct": 0,
+    "feedback": "Свіжий handshake + received підтверджують peer connectivity. Доступ до LAN і DNS — окремі налаштування (routes/firewall/DNS)."
+  },
+  {
+    "title": "Перевірка маршруту",
+    "question": "Навіщо після wg-quick up виконувати route -n get 10.0.99.1?",
+    "options": [
+      "Щоб згенерувати новий PrivateKey",
+      "Щоб переконатися, що трафік до VPN-адреси йде через utun, а не мімо тунелю",
+      "Щоб відкрити UDP 51820 на MikroTik"
+    ],
+    "correct": 1,
+    "feedback": "route -n get показує, який інтерфейс/gateway обере ОС. Для VPN-IP очікується шлях через тунель."
+  },
+  {
+    "title": "Коректне вимкнення",
+    "question": "Як правильно опустити тунель, піднятий через wg-quick up ~/.wireguard/lab.conf?",
+    "options": [
+      "sudo wg-quick down ~/.wireguard/lab.conf",
+      "rm ~/.wireguard/lab.conf під час активного тунелю",
+      "killall -9 Finder"
+    ],
+    "correct": 0,
+    "feedback": "wg-quick down з тим самим conf прибирає інтерфейс і маршрути. Видалення conf або killall не є штатним down."
+  }
+]

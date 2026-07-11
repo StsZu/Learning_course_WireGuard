@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Road-warrior vs s2s",
+    "question": "Чим site-to-site (router-to-router) відрізняється від road-warrior?",
+    "options": [
+      "S2S з’єднує дві LAN через peers на роутерах; road-warrior — клієнтський пристрій до сайту",
+      "S2S завжди вимагає AllowedIPs=0.0.0.0/0 на ноутбуці",
+      "Road-warrior забороняє PersistentKeepalive"
+    ],
+    "correct": 0,
+    "feedback": "Site-to-site — маршрутизація між мережами на роутерах. Road-warrior — окремий клієнт. Full-tunnel на ноутбуці для s2s не обов’язковий."
+  },
+  {
+    "title": "allowed-address LAN",
+    "question": "На MikroTik A peer «B» для remote LAN 192.168.88.0/24. Що має бути в allowed-address (логіка курсу)?",
+    "options": [
+      "Лише 0.0.0.0/0 без WG IP peer",
+      "Адреса peer B (тунель) і 192.168.88.0/24",
+      "Лише 10.0.0.0/24 домашньої LAN A"
+    ],
+    "correct": 1,
+    "feedback": "Allowed address peer описує, які джерела/призначення крипто-route йдуть на цього peer: тунель B + його LAN. Домашня LAN A — не «адреса peer B»."
+  },
+  {
+    "title": "Два напрямки",
+    "question": "Після s2s ping з Home у Remote OK, зі зворотної сторони — fail. Що перевірити?",
+    "options": [
+      "Routes і forward (і allowed-address) у зворотному напрямку на обох роутерах",
+      "Видалити WG на Home",
+      "Обов’язково увімкнути full-tunnel на всіх ПК Home"
+    ],
+    "correct": 0,
+    "feedback": "Асиметрія — класика: один бік має route/forward/allowed, інший ні. Full-tunnel на ПК не замінює router-to-router policy."
+  },
+  {
+    "title": "NAT між LAN",
+    "question": "Чи потрібен NAT між двома LAN у типовому site-to-site WireGuard?",
+    "options": [
+      "Так, завжди masquerade обох LAN один в одного",
+      "Зазвичай ні: краще чиста маршрутизація реальних префіксів",
+      "Так, інакше handshake неможливий"
+    ],
+    "correct": 1,
+    "feedback": "LAN↔LAN без NAT простіше для ACL і діагностики. Handshake від NAT між LAN не залежить."
+  },
+  {
+    "title": "Overlap префіксів",
+    "question": "Обидві сторони мають 192.168.0.0/24. Який висновок?",
+    "options": [
+      "Потрібні неперетинні префікси (або складний NAT/policy); «просто WG» не розведе однозначність",
+      "WireGuard автоматично перенумерує обидві мережі",
+      "Досить вимкнути firewall forward"
+    ],
+    "correct": 0,
+    "feedback": "Однакові subnet дають неоднозначний routing. WG не робить auto-renumber; вимкнення forward проблему overlap не лікує."
+  },
+  {
+    "title": "Keepalive за NAT",
+    "question": "Сайт B за CGNAT без inbound UDP. Що допоможе підтримувати тунель?",
+    "options": [
+      "persistent-keepalive з боку peer за NAT + публічний endpoint на A",
+      "Вимкнути всі ключі на 1 годину",
+      "Відкрити SSH 22/tcp на WAN замість WG"
+    ],
+    "correct": 0,
+    "feedback": "Сторона за NAT ініціює/підтримує mapping keepalive; A має бути досяжний. SSH на WAN — не заміна s2s keepalive."
+  }
+]

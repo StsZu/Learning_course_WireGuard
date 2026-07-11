@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Втрата пристрою",
+    "question": "Адмін втратив ноутбук з WG conf. Яка перша дія на MikroTik?",
+    "options": [
+      "Disabled=yes (або remove) відповідного peer якомога швидше",
+      "Опублікувати private key у Git для «відновлення»",
+      "Відкрити SSH 22 на WAN для emergency"
+    ],
+    "correct": 0,
+    "feedback": "Revoke peer миттєво відсікає impersonation. Витік ключа в Git і публічний SSH погіршують інцидент."
+  },
+  {
+    "title": "Один peer на пристрій",
+    "question": "Чому не варто копіювати один .conf з private key на Mac і iPhone?",
+    "options": [
+      "WireGuard App не читає conf",
+      "Конфлікт одного identity: audit/revoke і стабільність session страждають; потрібні окремі peers",
+      "AllowedIPs не підтримує більше одного IP у світі"
+    ],
+    "correct": 1,
+    "feedback": "Один private key = один peer identity. Окремі пристрої — окремі keys і /32."
+  },
+  {
+    "title": "Ротація",
+    "question": "Що входить у коректну ротацію ключа клієнта?",
+    "options": [
+      "Нова пара keys на клієнті + оновлення public на MT + перевірка, що старий більше не приймається",
+      "Лише змінити Endpoint у conf",
+      "Лише перейменувати comment peer"
+    ],
+    "correct": 0,
+    "feedback": "Ротація = новий крипто-матеріал і оновлення peer public; інакше старий ключ лишається валідним."
+  },
+  {
+    "title": "Git і секрети",
+    "question": "Що НЕ можна комітити в Git навчального репо?",
+    "options": [
+      "README з описом AllowedIPs без ключів",
+      "Робочий .conf з PrivateKey / RouterOS backup з секретами",
+      "Шаблони .conf.example з плейсхолдерами"
+    ],
+    "correct": 1,
+    "feedback": "PrivateKey, PSK, «живі» conf і backup з ключами — секрети. Example і документація без секретів — OK."
+  },
+  {
+    "title": "Мінімальні AllowedIPs",
+    "question": "Який принцип least privilege для адмінського split-tunnel?",
+    "options": [
+      "Лише потрібні VPN/LAN префікси, а не 0.0.0.0/0 «на всяк випадок»",
+      "Завжди 0.0.0.0/0 і ::/0",
+      "Порожній AllowedIPs для максимальної безпеки"
+    ],
+    "correct": 0,
+    "feedback": "Мінімальний набір мереж зменшує blast radius. Порожній AllowedIPs ламає корисний трафік; full-tunnel — лише за вимогою."
+  },
+  {
+    "title": "Backup перед зміною",
+    "question": "Перед додаванням peer у prod-lab ви…",
+    "options": [
+      "Робите /system backup save і export, знаєте rollback, потім змінюєте",
+      "Одразу remove всіх старих peers «для чистоти»",
+      "Комітите private keys у SESSION_LOG.md"
+    ],
+    "correct": 0,
+    "feedback": "Backup+export і план відкату — стандарт експлуатації. Масове remove і секрети в логах — антипатерни."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Де ключі сервера",
+    "question": "Де на MikroTik «живуть» private/public key самого WireGuard-сервера?",
+    "options": [
+      "Лише в /ip firewall filter",
+      "На /interface wireguard (пара ключів інтерфейсу)",
+      "У кожному peer як PrivateKey клієнта"
+    ],
+    "correct": 1,
+    "feedback": "Інтерфейс WireGuard має власну пару ключів. Peers зберігають public key клієнтів і allowed-address, а не private сервера як «логін»."
+  },
+  {
+    "title": "Клієнт як peer",
+    "question": "Як правильно додати Mac-клієнт на MikroTik?",
+    "options": [
+      "Створити user у /user з паролем WireGuard",
+      "Додати peer з public-key клієнта та унікальним allowed-address",
+      "Вписати PrivateKey Mac у /interface wireguard peers"
+    ],
+    "correct": 1,
+    "feedback": "Клієнт — peer: його PublicKey + allowed-address (зазвичай /32). Private key клієнта на роутер не завантажують."
+  },
+  {
+    "title": "allowed-address /32",
+    "question": "Чому для одного road-warrior peer зазвичай ставлять allowed-address як /32?",
+    "options": [
+      "Бо WireGuard підтримує лише маску /32 на будь-якому peer",
+      "Щоб один клієнт не «представляв» усю підмережу і не конфліктував з іншими peers",
+      "Бо /32 автоматично вмикає full-tunnel на клієнті"
+    ],
+    "correct": 1,
+    "feedback": "Унікальна /32 прив’язує peer до однієї VPN-адреси. Ширший префікс дозволяє impersonation підмережі й створює конфлікти між peers."
+  },
+  {
+    "title": "Конфлікт адрес",
+    "question": "Що буде, якщо двом peers видати одну й ту саму tunnel IP у allowed-address?",
+    "options": [
+      "RouterOS об’єднає їх у load-balancing peer group",
+      "Це нормально, якщо різні public key",
+      "Можливі конфлікти маршрутизації/трафіку; адреси peers мають бути унікальними"
+    ],
+    "correct": 2,
+    "feedback": "Один tunnel IP — один peer. Дублікати allowed-address призводять до непередбачуваної поведінки незалежно від різних ключів."
+  },
+  {
+    "title": "Backup перед зміною",
+    "question": "Який крок обов’язково зробити перед додаванням/зміною peer на робочому MikroTik?",
+    "options": [
+      "Видалити всі старі peers, щоб «очистити таблицю»",
+      "Зберегти backup і export конфігурації",
+      "Змінити listen-port на випадковий без фіксації"
+    ],
+    "correct": 1,
+    "feedback": "Backup/export дають rollback. Масове видалення peers або зміна порту без плану легко відрізають існуючі доступи."
+  },
+  {
+    "title": "Disabled peer",
+    "question": "Навіщо додавати нового peer спочатку з disabled=yes?",
+    "options": [
+      "Щоб перевірити public-key, interface й allowed-address до появи трафіку/ризику помилки",
+      "Бо увімкнений peer не підтримує /32",
+      "Бо інакше RouterOS не збереже comment"
+    ],
+    "correct": 0,
+    "feedback": "Спочатку створюють вимкнений peer, перевіряють параметри, потім enable. Так менше шансів одразу зламати або змішати продуктивний трафік."
+  }
+]

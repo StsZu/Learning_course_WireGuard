@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практичний курс WireGuard для macOS і MikroTik: теорія, CLI, quiz у кожному модулі.">
+  <title>WireGuard для macOS і MikroTik — навчальний курс</title>
+  <link rel="stylesheet" href="assets/css/course.css">
+</head>
+<body data-page="landing">
+  <header class="app-bar" role="banner">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#1a73e8"/>
+          <path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>WireGuard Course</h1>
+    </div>
+    <nav class="nav-links" aria-label="Головна навігація">
+      <a href="index.html" class="active">Огляд</a>
+      <a href="course.html">Курс</a>
+      <a href="course.html#module-13">Лаби</a>
+    </nav>
+    <div class="progress-chip" title="Модулі з quiz ≥70%">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label">Quiz:</span>
+      <span id="globalProgress">0/12</span>
+    </div>
+  </header>
+
+  <main class="landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h2 id="hero-title">WireGuard для macOS і MikroTik</h2>
+        <p>
+          Практичний курс: архітектура тунелю, ключі, peers на RouterOS, split/full-tunnel,
+          firewall, діагностика handshake і безпечна експлуатація. У кожному з 12 модулів —
+          інтерактивний quiz.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-filled" href="course.html">Почати навчання</a>
+          <a class="btn btn-outlined" href="course.html#module-01">Модуль 1</a>
+          <a class="btn btn-text" href="README.md">README</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Статистика курсу">
+        <div class="stat"><strong>12</strong><span>модулів + quiz</span></div>
+        <div class="stat"><strong>72</strong><span>питання quiz</span></div>
+        <div class="stat"><strong>8</strong><span>лабораторних</span></div>
+        <div class="stat"><strong>1</strong><span>підсумковий проєкт</span></div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Мета курсу</h2>
+    <ul class="goals">
+      <li>Розуміти архітектуру WireGuard: peer, endpoint, AllowedIPs</li>
+      <li>Безпечно створювати й зберігати ключі (поза Git)</li>
+      <li>Налаштовувати клієнт macOS і peers на MikroTik</li>
+      <li>Будувати split-tunnel і full-tunnel свідомо</li>
+      <li>Перевіряти handshake, маршрути та трафік</li>
+      <li>Діагностувати відмову по шарах, а не «навмання»</li>
+      <li>Документувати зміни, backup і rollback</li>
+      <li>Відкликати доступ без поломки інших peers</li>
+    </ul>
+
+    <h2 class="section-title">Модулі</h2>
+    <div class="cards" id="moduleCards"></div>
+
+    <div class="footer-note">
+      Формат: <strong>теорія → одна команда → CLI output → висновок → наступний крок</strong>.
+      Quiz у модулях 1–12 за методикою Creator_quiz (3 варіанти, feedback, score).
+      Дизайн інтерфейсу — Google Material (синій, зелений, жовтий, червоний).
+      Локально: відкрийте <code>index.html</code> або <code>course.html</code> у браузері (офлайн, без CDN).
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

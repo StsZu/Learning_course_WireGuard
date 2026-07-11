@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Порядок шарів",
+    "question": "Який порядок діагностики відповідає методиці курсу?",
+    "options": [
+      "sniffer → firewall → handshake → tools",
+      "tools → config → route → handshake → peer MT → firewall → sniffer",
+      "лише reboot MikroTik, потім повтор ping"
+    ],
+    "correct": 1,
+    "feedback": "Йдемо від простих перевірок (інструменти, conf) до handshake, peer, firewall і лише потім sniffer. Reboot без гіпотези маскує причину."
+  },
+  {
+    "title": "sent>0 received=0",
+    "question": "На Mac transfer: sent зростає, received=0, latest handshake відсутній. Що найімовірніше?",
+    "options": [
+      "Клієнт шле UDP, відповіді немає: endpoint/input/peer/key/фільтр на шляху",
+      "Обов’язково зламаний лише DNS на macOS",
+      "AllowedIPs занадто вузькі, але handshake уже є"
+    ],
+    "correct": 0,
+    "feedback": "Немає received і handshake — відповідь не повертається. DNS тут ні до чого. Вузькі AllowedIPs зазвичай ламають data path уже після handshake."
+  },
+  {
+    "title": "Handshake без ping",
+    "question": "Handshake є, але ping до цілі в AllowedIPs не працює. Який шар перевірити далі?",
+    "options": [
+      "Лише wg genkey заново",
+      "Маршрут (route -n get), Address/AllowedIPs, forward counters",
+      "Видалити всі peers на MikroTik"
+    ],
+    "correct": 1,
+    "feedback": "Крипто OK — далі L3/policy: чи пакет іде в utun, чи MT forward/route пропускає. Масова заміна ключів і peers — ескалація без ізоляції."
+  },
+  {
+    "title": "Hotspot fail",
+    "question": "Тунель працює в домашньому Wi‑Fi, але не через mobile hotspot. Що підозріло в першу чергу?",
+    "options": [
+      "Endpoint вказаний як private IP LAN, або inbound UDP 51820 з інтернету не доходить",
+      "Занадто довгий коментар peer на MikroTik",
+      "SSH Remote Login вимкнено на Mac"
+    ],
+    "correct": 0,
+    "feedback": "Локально може «працювати» доступ до private endpoint; ззовні потрібен public IP/DNS і відкритий шлях UDP. SSH і коментарі peer на handshake не впливають."
+  },
+  {
+    "title": "Конфлікт peer",
+    "question": "Другий пристрій з тим самим tunnel IP / скопійованим conf ламає перший. Чому?",
+    "options": [
+      "WireGuard дозволяє лише один peer у світі",
+      "Один allowed-address/IP і один private key не повинні ділитись між пристроями",
+      "Треба завжди ставити AllowedIPs=0.0.0.0/0"
+    ],
+    "correct": 1,
+    "feedback": "Один peer = один пристрій = унікальний /32 і ключ. Клонування conf дає конфлікт крипто-routing і неможливість передбачуваного revoke."
+  },
+  {
+    "title": "Overlapping subnets",
+    "question": "У кав’ярні LAN 192.168.0.0/24, вдома те саме, AllowedIPs включає 192.168.0.0/24. Який ризик?",
+    "options": [
+      "Маршрути конфліктують: трафік може піти не в ту «домашню» мережу",
+      "UDP 51820 автоматично зміниться на 51821",
+      "MikroTik відмовить у backup"
+    ],
+    "correct": 0,
+    "feedback": "Однакові префікси з обох боків дають неоднозначний longest-prefix/route choice. Порт і backup тут ні до чого."
+  }
+]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Інтерактивний курс WireGuard: уроки та quiz після кожного модуля.">
+  <title>Курс · WireGuard для macOS і MikroTik</title>
+  <link rel="stylesheet" href="assets/css/course.css">
+</head>
+<body data-page="course">
+  <header class="app-bar" role="banner">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Відкрити меню модулів">☰</button>
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#fff"/>
+          <path d="M8 12h8M12 8v8" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>WireGuard · macOS + MikroTik</h1>
+    </div>
+    <nav class="nav-links" aria-label="Головна навігація">
+      <a href="index.html">Огляд</a>
+      <a href="course.html" class="active">Курс</a>
+      <a href="course.html#module-13">Лаби</a>
+      <a href="course.html#module-14">Проєкт</a>
+    </nav>
+    <div class="progress-chip" title="Модулі з quiz ≥70%">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label">Quiz pass:</span>
+      <span id="globalProgress">0/12</span>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Список модулів">
+      <div class="module-nav" id="moduleNav" role="navigation"></div>
+    </aside>
+
+    <main class="main">
+      <article class="content-card">
+        <header class="module-header" id="moduleHeader"></header>
+        <div class="lesson-body" id="lessonBody"></div>
+        <div id="quizRoot"></div>
+        <footer class="module-footer">
+          <button type="button" class="btn btn-outlined" id="prevModule">← Попередній</button>
+          <button type="button" class="btn btn-filled" id="nextModule">Наступний →</button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // ensure overlay is not [hidden] so CSS can show it
+    document.getElementById("sidebarOverlay").removeAttribute("hidden");
+  </script>
+</body>
+</html>

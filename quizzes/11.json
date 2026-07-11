@@ -1,0 +1,68 @@
+[
+  {
+    "title": "DNS не в WG",
+    "question": "Чи є DNS частиною протоколу WireGuard?",
+    "options": [
+      "Так, handshake завжди передає зону DNS",
+      "Ні: DNS — окремий сервіс; у conf рядок DNS= — зручність клієнта/ОС",
+      "Так, AllowedIPs замінює резолвер"
+    ],
+    "correct": 1,
+    "feedback": "WG шифрує IP-трафік peers. Резолвінг імен налаштовується окремо (DNS=, системний resolver, /ip dns)."
+  },
+  {
+    "title": "IP OK hostname fail",
+    "question": "ping 10.0.0.254 OK, ping nas.home — cannot resolve. Висновок?",
+    "options": [
+      "Тунель повністю мертвий, треба нові WG keys",
+      "L3 до хоста є; проблема в DNS/resolver/імені",
+      "Обов’язково закритий лише UDP 51820"
+    ],
+    "correct": 1,
+    "feedback": "Успішний ping по IP доводить шлях. Імена — шар DNS. Keys і 51820 тут не перший підозрюваний."
+  },
+  {
+    "title": "dig з @",
+    "question": "dig @10.0.99.1 router.home працює, dig router.home без @ — ні. Що це означає?",
+    "options": [
+      "MikroTik DNS і шлях до нього OK; системний resolver Mac не використовує цей DNS",
+      "WireGuard peer disabled",
+      "На MT немає інтерфейсу eth0"
+    ],
+    "correct": 0,
+    "feedback": "Явний @server доводить, що VPN-DNS відповідає. Default dig іде в інший nameserver — дивіться DNS= і scutil --dns."
+  },
+  {
+    "title": "allow-remote-requests",
+    "question": "VPN-клієнт має питати DNS у RouterOS (10.0.99.1). Що критично крім маршруту?",
+    "options": [
+      "allow-remote-requests і ACL: DNS не з WAN, а з VPN/LAN",
+      "Обов’язково AllowedIPs тільки 8.8.8.8/32",
+      "Вимкнути static DNS назавжди"
+    ],
+    "correct": 0,
+    "feedback": "Без allow-remote-requests RouterOS не відповість клієнтам. Відкривати DNS на весь інтернет небезпечно."
+  },
+  {
+    "title": "scutil",
+    "question": "Навіщо scutil --dns під час lab WireGuard?",
+    "options": [
+      "Щоб згенерувати WG private key",
+      "Щоб побачити nameserver/search/resolver order, які реально використовує macOS",
+      "Щоб увімкнути Remote Login"
+    ],
+    "correct": 1,
+    "feedback": "scutil --dns показує фактичну DNS-конфігурацію ОС після up тунелю — ключ до split DNS troubleshooting."
+  },
+  {
+    "title": "Full-tunnel DNS",
+    "question": "Full-tunnel (0.0.0.0/0), сайти по IP/інколи працюють дивно, імена не резолвляться. Що перевірити?",
+    "options": [
+      "Чи DNS-запити йдуть у тунель і чи є досяжний DNS (напр. 10.0.99.1) + NAT/filter :53",
+      "Чи вимкнено peer назавжди",
+      "Чи порт WG змінено на 53"
+    ],
+    "correct": 0,
+    "feedback": "При full-tunnel DNS часто теж у VPN: потрібен робочий резолвер всередині path. Listen WG на 53 — плутанина сервісів."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Шлях vs сервіс",
+    "question": "Що правильно описує зв’язок WireGuard і SSH?",
+    "options": [
+      "WireGuard автоматично відкриває SSH на WAN",
+      "WireGuard дає мережевий шлях; SSH — окремий сервіс з власними ключами й портом",
+      "Один PrivateKey WireGuard замінює authorized_keys"
+    ],
+    "correct": 1,
+    "feedback": "VPN ≠ увімкнений sshd і ≠ SSH-ключі. Після handshake треба окремо Remote Login, порт 22 і auth."
+  },
+  {
+    "title": "Різні ключі",
+    "question": "Чи можна використовувати WireGuard PrivateKey як SSH-ключ?",
+    "options": [
+      "Так, це рекомендована практика MikroTik",
+      "Так, якщо додати PersistentKeepalive=25",
+      "Ні: різні протоколи, формати й моделі доступу; ключі мають бути окремі"
+    ],
+    "correct": 2,
+    "feedback": "WG і SSH — різні криптосистеми. Тримати окремі key pairs; не «універсалізувати» один файл."
+  },
+  {
+    "title": "Безпечний admin",
+    "question": "Яка модель доступу найкраще відповідає курсу?",
+    "options": [
+      "SSH/Winbox лише через WG IP; не відкривати management на весь інтернет",
+      "Обов’язково TCP/22 accept з 0.0.0.0/0 на WAN «для надійності»",
+      "Вимкнути WireGuard і лишити лише telnet на 23"
+    ],
+    "correct": 0,
+    "feedback": "Мета — management без публічного SSH. Відкритий 22/0.0.0.0/0 і telnet збільшують поверхню атаки."
+  },
+  {
+    "title": "Remote Login",
+    "question": "Handshake до Mac по WG є, ping WG IP OK, ssh user@WG-IP — connection refused. Що ймовірно?",
+    "options": [
+      "Не ввімкнено Remote Login / sshd не слухає 22",
+      "Обов’язково невірний Endpoint WireGuard",
+      "AllowedIPs не може містити /32"
+    ],
+    "correct": 0,
+    "feedback": "L3 живий (ping). Connection refused типово означає, що на порту ніхто не слухає (Remote Login off). Endpoint уже відпрацював для handshake."
+  },
+  {
+    "title": "authorized_keys",
+    "question": "Після додавання SSH public key логін паролем ще працює, ключем — ні. Що перевірити?",
+    "options": [
+      "Права ~/.ssh (700) і authorized_keys (600), формат ключа, правильний user",
+      "Видалити peer WireGuard на MikroTik",
+      "Змінити listen-port WG на 22"
+    ],
+    "correct": 0,
+    "feedback": "sshd жорсткий до permissions і шляху keys. WG peer і порт 22 як WG listen тут плутають шари."
+  },
+  {
+    "title": "Перевірка перед hardening",
+    "question": "Коли безпечно вимикати парольний вхід SSH?",
+    "options": [
+      "Одразу після встановлення WireGuard App, ще до першого ssh",
+      "Після успішного входу саме по ключу з console fallback планом",
+      "Ніколи не можна вимикати паролі, якщо є VPN"
+    ],
+    "correct": 1,
+    "feedback": "Спочатку доведіть key-based login, інакше можна втратити доступ. VPN не скасовує потребу в робочій SSH auth."
+  }
+]

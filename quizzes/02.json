@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Що тримати в секреті",
+    "question": "Який матеріал WireGuard ніколи не можна передавати peer, у Git чи в чат підтримки?",
+    "options": [
+      "PublicKey сервера (MikroTik interface)",
+      "PrivateKey вашого інтерфейсу/клієнта",
+      "Коментар peer на кшталт lab-mac-client"
+    ],
+    "correct": 1,
+    "feedback": "PrivateKey — повний секрет сторони. PublicKey навпаки потрібен peer для ідентифікації; коментарі не є крипто-секретом."
+  },
+  {
+    "title": "Зв’язок ключів",
+    "question": "Як public key пов’язаний із private key у WireGuard?",
+    "options": [
+      "Public key — це просто private key, записаний у зворотному порядку base64",
+      "Вони незалежні: public генерується окремою командою без private",
+      "Public key обчислюється з private (наприклад через wg pubkey) і має йому відповідати"
+    ],
+    "correct": 2,
+    "feedback": "З private однозначно виводиться public. Якщо peer знає «не той» public, handshake з вашим private не зійдеться."
+  },
+  {
+    "title": "Права на файл ключа",
+    "question": "Які права найдоречніші для файлу з PrivateKey на macOS?",
+    "options": [
+      "600 (rw-------) — лише власник",
+      "777 (rwxrwxrwx) — щоб wg-quick завжди мав доступ",
+      "644 (rw-r--r--) — стандарт для конфігів у /etc"
+    ],
+    "correct": 0,
+    "feedback": "Секретні файли обмежують читання власником (600). 644/777 дозволяють іншим локальним користувачам читати ключ."
+  },
+  {
+    "title": "PresharedKey",
+    "question": "Яке твердження про PresharedKey правильне?",
+    "options": [
+      "PSK замінює PublicKey і його можна публікувати в документації",
+      "PSK — опційний спільний секрет обох сторін; його теж треба захищати",
+      "PSK потрібен лише для TCP-режиму WireGuard"
+    ],
+    "correct": 1,
+    "feedback": "PresharedKey — додатковий секрет (wg genpsk), однаковий з обох боків. Це не публічний ідентифікатор і не «TCP-опція»."
+  },
+  {
+    "title": "Команда генерації",
+    "question": "Який пайплайн коректно створює пару private+public?",
+    "options": [
+      "wg genpsk | wg genkey",
+      "wg pubkey | tee private.key",
+      "wg genkey | tee client.key | wg pubkey > client.pub"
+    ],
+    "correct": 2,
+    "feedback": "genkey дає private; його зберігають і одночасно передають у pubkey. genpsk — окремо для PSK; pubkey сам private не створює."
+  },
+  {
+    "title": "Зберігання поза Git",
+    "question": "Чому навчальні/робочі ключі краще тримати в ~/.wireguard, а не в репозиторії курсу?",
+    "options": [
+      "Бо WireGuard читає ключі лише з домашнього каталогу за специфікацією протоколу",
+      "Бо Git-історія легко випадково публікує секрети, навіть якщо файл потім видалили",
+      "Бо chmod 600 не працює всередині git clone"
+    ],
+    "correct": 1,
+    "feedback": "Головний ризик — потрапляння PrivateKey у commit/push/історію. Права chmod і «де лежить wg» — другорядні порівняно з витоком через VCS."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Секція Interface",
+    "question": "Що описує секція [Interface] у клієнтському .conf?",
+    "options": [
+      "Локальну сторону тунелю: свій PrivateKey і Address",
+      "Тільки public key і Endpoint MikroTik",
+      "Список firewall-правил на роутері"
+    ],
+    "correct": 0,
+    "feedback": "[Interface] — «я»: private key і VPN-адреса. Endpoint і public key сервера живуть у [Peer]."
+  },
+  {
+    "title": "Address vs AllowedIPs",
+    "question": "У конфігу Address = 10.0.99.13/32 і AllowedIPs = 10.0.99.0/24. Що це означає?",
+    "options": [
+      "Address — мережі peer; AllowedIPs — ваш логін",
+      "Address — хто ви в VPN; AllowedIPs — які IP направляти/шифрувати цьому peer",
+      "Обидва параметри задають один і той самий Endpoint"
+    ],
+    "correct": 1,
+    "feedback": "Address ідентифікує клієнта в тунельній мережі. AllowedIPs визначає, який трафік іде в цей peer (і які routes додасть wg-quick)."
+  },
+  {
+    "title": "PublicKey у Peer",
+    "question": "Чий PublicKey має стояти в [Peer] на Mac для доступу до MikroTik?",
+    "options": [
+      "Public key WireGuard-інтерфейсу на MikroTik",
+      "Public key вашого lab-client (той самий, що PrivateKey клієнта)",
+      "Будь-який ключ з output wg genpsk"
+    ],
+    "correct": 0,
+    "feedback": "У [Peer] — ідентифікатор віддаленої сторони: public key серверного WG-інтерфейсу. Свій public віддають у peer на MikroTik, а не собі в [Peer]."
+  },
+  {
+    "title": "PersistentKeepalive",
+    "question": "Навіщо клієнту за NAT часто ставлять PersistentKeepalive = 25?",
+    "options": [
+      "Щоб збільшити MTU тунелю до 25 байт",
+      "Щоб замінити AllowedIPs на full-tunnel",
+      "Щоб періодично надсилати UDP і підтримувати NAT mapping / досяжність peer"
+    ],
+    "correct": 2,
+    "feedback": "Keepalive тримає UDP-стан на NAT, щоб відповіді від MikroTik могли дійти до клієнта. Це не MTU і не заміна AllowedIPs."
+  },
+  {
+    "title": "Endpoint",
+    "question": "Що має містити рядок Endpoint у типовому road-warrior клієнті?",
+    "options": [
+      "Лише порт без IP, наприклад :51820",
+      "Досяжний host/IP і UDP-порт listen WireGuard, напр. public-ip:51820",
+      "VPN-адресу клієнта 10.0.99.13/32"
+    ],
+    "correct": 1,
+    "feedback": "Endpoint = куди слати UDP (адреса + порт сервера). VPN Address клієнта — окреме поле Address у [Interface]."
+  },
+  {
+    "title": "Безпечний перегляд conf",
+    "question": "Як безпечніше показати .conf колезі або в навчальному лозі?",
+    "options": [
+      "cat conf і замаскувати/прибрати рядок PrivateKey",
+      "Завжди надсилати повний файл з private — інакше peer не перевірять",
+      "Замінити PublicKey сервера на genpsk перед відправкою"
+    ],
+    "correct": 0,
+    "feedback": "PrivateKey приховують (grep -v / sed). PublicKey сервера й Endpoint потрібні для розуміння конфігу і не замінюють private клієнта."
+  }
+]

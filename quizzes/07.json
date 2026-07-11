@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Input UDP для handshake",
+    "question": "Яке правило RouterOS найперше потрібне, щоб peer міг встановити WireGuard handshake з інтернету?",
+    "options": [
+      "chain=input, protocol=udp, dst-port=51820, action=accept",
+      "chain=forward, protocol=tcp, dst-port=51820, action=accept",
+      "chain=output, protocol=icmp, action=accept"
+    ],
+    "correct": 0,
+    "feedback": "Handshake — це вхідний UDP на listen-port до самого роутера, тобто chain=input. Forward стосується трафіку через роутер; TCP і ICMP тут не замінюють UDP 51820."
+  },
+  {
+    "title": "Handshake vs LAN",
+    "question": "Є свіжий handshake і ping до 10.0.99.1 працює, але ping до 10.0.0.254 з VPN-клієнта — ні. Що перевірити першим?",
+    "options": [
+      "Згенерувати новий private key клієнта",
+      "Forward/AllowedIPs/маршрути до LAN, а не input UDP",
+      "Вимкнути PersistentKeepalive"
+    ],
+    "correct": 1,
+    "feedback": "Крипто-шлях уже живий (handshake + WG IP). Доступ до LAN — це forward, маршрутизація й AllowedIPs. Новий ключ тут лише відволікає."
+  },
+  {
+    "title": "Коли потрібен NAT",
+    "question": "У якому сценарії найімовірніше потрібен srcnat/masquerade для підмережі WireGuard?",
+    "options": [
+      "Лише ping між двома WG-адресами в одній /24",
+      "Split-tunnel тільки до 10.0.0.0/24 без виходу в інтернет через MT",
+      "Full-tunnel: клієнт з AllowedIPs=0.0.0.0/0 виходить в інтернет через MikroTik"
+    ],
+    "correct": 2,
+    "feedback": "При full-tunnel відповіді з інтернету мають повертатись на WAN-адресу роутера; без masquerade/srcnat зворотний шлях ламається. Чистий split до LAN зазвичай обходиться routing+forward."
+  },
+  {
+    "title": "Порядок правил",
+    "question": "Чому правило accept для UDP 51820 може «не працювати», хоча воно є в конфігурації?",
+    "options": [
+      "Бо WireGuard ігнорує всі firewall-правила RouterOS",
+      "Бо вище стоїть загальний drop/reject, або in-interface/list не збігається",
+      "Бо коментар правила написаний не англійською"
+    ],
+    "correct": 1,
+    "feedback": "Filter обходиться згори вниз; перше збіжне правило перемагає. Невідповідний інтерфейс/list також дає нульові counters. Мова коментаря на матчинг не впливає."
+  },
+  {
+    "title": "Аудит перед змінами",
+    "question": "Який набір команд найкраще підходить для read-only аудиту firewall під WireGuard?",
+    "options": [
+      "/ip firewall filter print detail; print stats; /ip firewall nat print detail; /interface list member print",
+      "/interface wireguard reset-counters; /system reset-configuration",
+      "/tool torch eth0; /user remove admin"
+    ],
+    "correct": 0,
+    "feedback": "Потрібні filter (detail+stats), nat і interface list — без руйнівних команд. reset-configuration і remove admin — небезпечні й не є аудитом."
+  },
+  {
+    "title": "Counters input UDP",
+    "question": "Під час спроб клієнта з інтернету counters на accept UDP 51820 лишаються 0. Який висновок найкоректніший?",
+    "options": [
+      "Handshake точно є, проблема лише в DNS",
+      "Пакет, ймовірно, не доходить до правила (не той IP/порт/інтерфейс) або блокується раніше на шляху",
+      "Обов’язково зламаний лише private key на Mac"
+    ],
+    "correct": 1,
+    "feedback": "Нульові counters на очікуваному accept означають, що матчингу немає: трафік не приходить, інший порт/WAN, або drop вище. Це ще не доводить «лише DNS» чи «лише ключ»."
+  }
+]
